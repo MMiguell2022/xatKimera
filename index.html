@@ -1,59 +1,1641 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" data-theme="dark" data-bg-video="off">
 <head>
-<meta charset="utf-8">
-<title>RadioKimera</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="Jason - wxat.eu/centraldosplayers">
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Oswald&family=Sigmar+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kimera.css">
-</head>
-  <div class="title">
-    <h1>RADIO<br/>KIMERA</h1>
-   </div>
-<body>
-    <style>
-        .title {
-        font-family: "Montserrat";
-        text-align: center;
-        color: #FFF;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        letter-spacing: 1px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>radiokimera — Xat Radio</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/eamxat/Images/refs/heads/main/newfavicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      var _a = JSON.parse(localStorage.getItem('devbot-appearance') || 'null');
+      if (_a) {
+        if (_a.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        if (_a.bgVideo === true) document.documentElement.setAttribute('data-bg-video', 'on');
+        else document.documentElement.setAttribute('data-bg-video', 'off');
+        if (_a.accent) document.documentElement.style.setProperty('--accent', _a.accent);
+        if (_a.accent2) document.documentElement.style.setProperty('--accent-2', _a.accent2);
+        if (_a.accent3) document.documentElement.style.setProperty('--accent-3', _a.accent3);
+        if (_a.glass) document.documentElement.style.setProperty('--glass-blur', _a.glass + 'px');
+        if (_a.panelOpacity) document.documentElement.style.setProperty('--panel-opacity', _a.panelOpacity);
+      }
+    } catch (e) {}
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #07060f;
+      --bg-gradient-1: #1a0b2e;
+      --bg-gradient-2: #0a1a2e;
+      --bg-gradient-3: #2e0a1a;
+
+      --bg-panel: rgba(18, 14, 32, 0.55);
+      --bg-panel-2: rgba(28, 22, 48, 0.45);
+      --bg-panel-hover: rgba(38, 30, 64, 0.55);
+
+      --border-soft: rgba(168, 132, 255, 0.12);
+      --border-medium: rgba(168, 132, 255, 0.22);
+      --border-strong: rgba(255, 190, 60, 0.45);
+
+      --accent: #ffb648;
+      --accent-2: #ff6b9d;
+      --accent-3: #7c5cff;
+      --accent-glow: rgba(255, 182, 72, 0.4);
+
+      --txt-main: #f8f4ff;
+      --txt-soft: #c9bde0;
+      --txt-muted: #8a7fa8;
+      --txt-dim: #5a5078;
+
+      --glass-blur: 20px;
+      --panel-opacity: 1;
+
+      --radius: 20px;
+      --radius-sm: 12px;
+      --radius-xs: 8px;
+
+      --shadow-panel: 0 24px 48px -24px rgba(0, 0, 0, 0.85),
+                      0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+                      0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      --shadow-card: 0 8px 24px -8px rgba(0, 0, 0, 0.6),
+                     0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      --shadow-btn: 0 8px 20px -8px var(--accent-glow),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+
+      --frame-top: 55px;
+      --frame-left: 50%;
+      --frame-offset-x: 20px;
     }
-    h1 {
-	background-image: url(https://media3.giphy.com/media/26BoEXisOFcIaab6g/giphy.gif?cid=ecf05e47h23ko2ugw9dvvufmd9zndcw9izr99atofrc5oj98&rid=giphy.gif);
-	background-size: cover;
-	color: transparent;
-	-moz-background-clip: text;
-	-webkit-background-clip: text;
-	text-transform: uppercase;
-	font-size: 120px;
-	line-height: .75;
-	margin: 10px 0;
-}
 
-.white-mode {
-	text-decoration: none;
-	padding: 7px 10px;
-	background-color: #122;
-	border-radius: 3px;
-	color: #FFF;
-	transition: .35s ease-in-out;
-	position: absolute;
-	left: 15px;
-	bottom: 15px;
-	font-family: "Montserrat";
-}
+    html[data-theme="light"] {
+      --bg-deep: #f4f0ff;
+      --bg-gradient-1: #e8e0ff;
+      --bg-gradient-2: #e0e8ff;
+      --bg-gradient-3: #ffe8f0;
 
-.white-mode:hover {
-	background-color: #000;
-	color: #000;
-}
-    </style>
-    
+      --bg-panel: rgba(255, 255, 255, 0.72);
+      --bg-panel-2: rgba(255, 255, 255, 0.55);
+      --bg-panel-hover: rgba(255, 255, 255, 0.85);
+
+      --border-soft: rgba(124, 92, 255, 0.15);
+      --border-medium: rgba(124, 92, 255, 0.25);
+      --border-strong: rgba(220, 130, 0, 0.45);
+
+      --txt-main: #1a1030;
+      --txt-soft: #3a2d5c;
+      --txt-muted: #6b5f88;
+      --txt-dim: #a89ec4;
+
+      --shadow-panel: 0 24px 48px -24px rgba(80, 60, 140, 0.35),
+                      0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+      --shadow-card: 0 8px 24px -8px rgba(80, 60, 140, 0.25),
+                     0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+    }
+
+    :root, html, body {
+      color-scheme: normal !important;
+      background: var(--bg-deep) !important;
+      background-color: var(--bg-deep) !important;
+    }
+    html[data-bg-video="off"],
+    html[data-bg-video="off"] body {
+      background: rgba(0, 0, 0, 0) !important;
+      background-color: transparent !important;
+    }
+
+    html[data-bg-video="off"] .bg-orbs,
+    html[data-bg-video="off"] #wave-canvas {
+      display: none !important;
+    }
+
+    .side-panel,
+    .radio-header {
+      opacity: var(--panel-opacity);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0; padding: 0;
+      height: 100%; width: 100%;
+      overflow: hidden;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 400;
+      color: var(--txt-main);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      transition: background-color .5s ease;
+    }
+
+    /* ===================== FUNDO ANIMADO ===================== */
+    .bg-orbs {
+      position: fixed; inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .45;
+      animation: float 20s ease-in-out infinite;
+      will-change: transform;
+    }
+    .orb-1 { width: 480px; height: 480px; background: var(--bg-gradient-1); top: -140px; left: -100px; }
+    .orb-2 { width: 420px; height: 420px; background: var(--bg-gradient-2); bottom: -120px; right: -80px; animation-delay: -7s; }
+    .orb-3 { width: 340px; height: 340px; background: var(--bg-gradient-3); top: 35%; left: 50%; animation-delay: -14s; }
+    .orb-4 { width: 300px; height: 300px; background: var(--accent-3); bottom: 8%; left: 18%; animation-delay: -4s; opacity: .3; }
+
+    @keyframes float {
+      0%,100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(50px,-40px) scale(1.1); }
+    }
+
+    html[data-theme="light"] .orb { opacity: .35; }
+
+    /* ===================== CANVAS DE ONDAS ===================== */
+    #wave-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    /* ===================== CONTAINER MESTRE ===================== */
+    .master-frame {
+      position: absolute;
+      z-index: 10;
+      width: 1303px;
+      height: 608px;
+      top: var(--frame-top);
+      left: var(--frame-left);
+      transform: translateX(calc(-50% + var(--frame-offset-x)));
+      display: grid;
+      grid-template-rows: 62px 1fr 22px;
+      pointer-events: none;
+    }
+
+    /* ===================== HEADER ===================== */
+    .radio-header {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-panel);
+      margin-top: 10px;
+      height: 56px;
+      align-self: start;
+      transition: background .3s ease, border-color .3s ease;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #1a1030;
+      display: grid; place-items: center;
+      box-shadow: 0 8px 24px -8px var(--accent-glow),
+                  inset 0 1px 0 rgba(255,255,255,.5);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .brand-logo:hover {
+      transform: scale(1.05) rotate(-3deg);
+      box-shadow: 0 12px 28px -8px var(--accent-glow),
+                  inset 0 1px 0 rgba(255,255,255,.5);
+    }
+    .brand-logo svg { width: 20px; height: 20px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-name {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: .3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-freq {
+      font-size: 9px; font-weight: 600;
+      color: var(--txt-muted);
+      letter-spacing: 2.5px;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      background: rgba(255, 107, 157, 0.12);
+      color: #ff8ab5;
+      border: 1px solid rgba(255, 107, 157, 0.35);
+      margin-left: 10px;
+      transition: all .3s ease;
+    }
+    .live-badge:hover {
+      background: rgba(255, 107, 157, 0.2);
+      border-color: rgba(255, 107, 157, 0.55);
+    }
+    .live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #ff4d8d;
+      box-shadow: 0 0 10px #ff4d8d;
+      animation: live 2s ease-in-out infinite;
+    }
+    @keyframes live {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .4; transform: scale(.85); }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ===================== BOTÕES ===================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all .22s cubic-bezier(0.4, 0, 0.2, 1);
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,0));
+      opacity: 0;
+      transition: opacity .22s ease;
+    }
+    .btn:hover::before { opacity: 1; }
+    .btn svg { width: 15px; height: 15px; position: relative; z-index: 1; }
+    .btn > * { position: relative; z-index: 1; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color: #2a1800;
+      border-color: rgba(255, 210, 130, .6);
+      box-shadow: var(--shadow-btn);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -8px var(--accent-glow),
+                  inset 0 1px 0 rgba(255,255,255,.5);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-ghost {
+      background: var(--bg-panel-2);
+      color: var(--txt-soft);
+      border-color: var(--border-soft);
+      padding: 0;
+      width: 36px;
+      backdrop-filter: blur(10px);
+    }
+    .btn-ghost:hover {
+      color: var(--txt-main);
+      border-color: var(--border-strong);
+      background: var(--bg-panel-hover);
+      transform: translateY(-1px);
+    }
+
+    #btn-bg-video {
+      width: 36px; height: 36px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: visible;
+      transition: transform .22s ease;
+    }
+    #btn-bg-video img {
+      width: 22px; height: 22px;
+      max-width: none;
+      object-fit: contain;
+      transition: filter .25s ease;
+    }
+    #btn-bg-video:hover { transform: scale(1.1); }
+    #btn-bg-video:hover img {
+      filter: drop-shadow(0 0 8px rgba(255, 182, 72, 0.9));
+    }
+    #btn-bg-video[aria-pressed="true"] img {
+      filter: drop-shadow(0 0 10px rgba(255, 182, 72, 1));
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      height: 36px;
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      backdrop-filter: blur(10px);
+      transition: border-color .22s ease;
+    }
+    .volume-wrap:hover { border-color: var(--border-medium); }
+    .vol-icon { width: 15px; height: 15px; color: var(--txt-muted); }
+
+    #volume {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 90px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      outline: none;
+      cursor: pointer;
+    }
+    #volume::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0,0,0,.5);
+      cursor: pointer;
+      transition: transform .15s ease;
+    }
+    #volume::-webkit-slider-thumb:hover { transform: scale(1.2); }
+    #volume::-moz-range-thumb {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+    }
+
+    /* ===================== MAIN AREA ===================== */
+    .main-area {
+      display: grid;
+      grid-template-columns: 240px 1fr 280px;
+      gap: 0;
+      padding: 12px 0;
+      pointer-events: none;
+      height: 100%;
+    }
+
+    /* ===================== PAINÉIS LATERAIS ===================== */
+    .side-panel {
+      pointer-events: auto;
+      background: var(--bg-panel);
+      backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-panel);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 100%;
+      transition: opacity .3s ease, transform .3s ease, border-color .3s ease;
+    }
+    .side-panel:hover { border-color: var(--border-medium); }
+
+    .left-panel { margin-left: 10px; }
+    .right-panel { margin-right: 10px; padding: 16px; gap: 16px; }
+
+    .panel-header {
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+    .panel-header h2 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: var(--txt-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-header h2 svg { width: 16px; height: 16px; color: var(--accent); }
+
+    .panel-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+    .footer-note {
+      font-size: 10px;
+      color: var(--txt-muted);
+      letter-spacing: .5px;
+    }
+
+    /* ===================== PROGRAMAÇÃO ===================== */
+    .schedule-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+    .schedule-list::-webkit-scrollbar { width: 5px; }
+    .schedule-list::-webkit-scrollbar-track { background: transparent; }
+    .schedule-list::-webkit-scrollbar-thumb {
+      background: rgba(168, 132, 255, .35);
+      border-radius: 999px;
+    }
+
+    .schedule-day {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 4px;
+      padding: 6px 10px;
+      background: linear-gradient(135deg, rgba(255, 182, 72, 0.1), rgba(255, 107, 157, 0.06));
+      border: 1px solid rgba(255, 182, 72, 0.25);
+      border-radius: var(--radius-xs);
+    }
+
+    .show-card {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border-soft);
+      transition: all .22s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: default;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .show-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      opacity: 0;
+      transition: opacity .22s ease;
+    }
+    .show-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-panel-hover);
+      transform: translateX(3px);
+    }
+    .show-card:hover::before { opacity: 1; }
+
+    .show-card.is-live {
+      background: linear-gradient(135deg, rgba(255,182,72,.15), rgba(255,107,157,.1));
+      border-color: rgba(255, 182, 72, .5);
+      box-shadow: 0 0 20px -6px rgba(255, 182, 72, .5),
+                  inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .show-card.is-live::before { opacity: 1; }
+    .show-card.is-live::after {
+      content: '●';
+      position: absolute;
+      right: 10px; top: 50%;
+      transform: translateY(-50%);
+      color: #ff6b9d;
+      font-size: 8px;
+      animation: live 1.5s ease-in-out infinite;
+    }
+    .show-card.livre { opacity: .55; }
+    .show-card.livre .show-name {
+      color: var(--txt-muted);
+      font-weight: 500;
+    }
+    .show-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .5px;
+      flex-shrink: 0;
+      min-width: 68px;
+      text-transform: uppercase;
+    }
+    .show-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--txt-main);
+      line-height: 1.2;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .schedule-locutores {
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 9px;
+      color: var(--txt-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .schedule-locutores strong {
+      color: var(--accent);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 8px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    /* ===================== CHAT SLOT ===================== */
+    .chat-slot {
+      position: relative;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      padding: 0 8px;
+    }
+    .chat-placeholder {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: none;
+    }
+    .chat-placeholder-inner,
+    .chat-icon,
+    .chat-title,
+    .chat-sub { display: none; }
+
+    /* ===================== PLAYER CARD ===================== */
+    .player-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(180deg, rgba(255,182,72,.06), rgba(255,107,157,.03));
+      border: 1px solid var(--border-medium);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .player-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 182, 72, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .player-card > * { position: relative; z-index: 1; }
+
+    .player-cover { display: grid; place-items: center; }
+    .cover-art {
+      position: relative;
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #2a1c4a, #12082a);
+      display: grid; place-items: center;
+      box-shadow: 0 0 36px -10px rgba(255,182,72,.6),
+                  inset 0 0 36px rgba(0,0,0,.7),
+                  0 0 0 1px rgba(255,255,255,.06) inset;
+      border: 2px solid rgba(255, 182, 72, .4);
+    }
+    html[data-theme="light"] .cover-art {
+      background: radial-gradient(circle at 30% 30%, #fff, #e8e0ff);
+      border-color: rgba(220, 130, 0, .3);
+    }
+    .cover-note {
+      font-size: 48px;
+      color: var(--accent);
+      text-shadow: 0 0 24px var(--accent);
+      animation: spin 10s linear infinite;
+      line-height: 1;
+      display: block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .cover-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 182, 72, .35);
+      animation: spin 24s linear infinite reverse;
+    }
+    .cover-ring::before {
+      content: '';
+      position: absolute;
+      top: -3px; left: 50%;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .player-info { text-align: center; }
+    .now-playing {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: .9;
+    }
+    #track-title {
+      margin: 6px 0 3px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--txt-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: .2px;
+    }
+    #track-artist {
+      margin: 0;
+      font-size: 11px;
+      color: var(--txt-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-wave {
+      width: 100%;
+      height: 44px;
+      display: block;
+      opacity: .9;
+    }
+
+    /* ===================== STATS ===================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .stat-card {
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border-soft);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all .22s ease;
+    }
+    .stat-card:hover {
+      border-color: var(--border-medium);
+      background: var(--bg-panel-hover);
+      transform: translateY(-1px);
+    }
+    .stat-value {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1;
+    }
+    .stat-label {
+      display: block;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--txt-muted);
+      margin-top: 0;
+    }
+
+    /* ===================== CONTADOR DE OUVINTES ===================== */
+    .listener-count {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1;
+      text-align: center;
+    }
+    .listener-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      line-height: 1;
+    }
+    .listener-top svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      opacity: .85;
+      color: var(--accent);
+      display: block;
+    }
+    .listener-top b {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .listener-count span {
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--txt-muted);
+      line-height: 1;
+      margin-top: 5px;
+    }
+
+    /* ===================== SOCIAIS ===================== */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      display: grid; place-items: center;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border-soft);
+      color: var(--txt-soft);
+      transition: all .22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .social-btn svg { width: 16px; height: 16px; }
+    .social-btn:hover {
+      color: var(--accent);
+      border-color: var(--border-strong);
+      background: var(--bg-panel-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px -8px var(--accent-glow);
+    }
+
+    /* ===================== RODAPÉ ===================== */
+    .radio-footer {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--txt-muted);
+      height: 22px;
+    }
+    .footer-sep { opacity: .4; }
+    #clock {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ===================== UI OCULTA ===================== */
+    body.ui-hidden .side-panel,
+    body.ui-hidden .radio-footer {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(.96);
+    }
+
+    /* ===================== PAINEL DE PERSONALIZAÇÃO (SIMPLIFICADO) ===================== */
+    #appearance-panel {
+      position: fixed;
+      top: 76px;
+      right: 22px;
+      width: 300px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+      background: var(--bg-panel);
+      backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-panel);
+      padding: 18px;
+      z-index: 10000;
+      pointer-events: auto;
+      display: none;
+      color: var(--txt-main);
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+    #appearance-panel.is-open { display: block; }
+    #appearance-panel::-webkit-scrollbar { width: 5px; }
+    #appearance-panel::-webkit-scrollbar-thumb {
+      background: rgba(168, 132, 255, .35);
+      border-radius: 999px;
+    }
+
+    .ap-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ap-close {
+      width: 24px; height: 24px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--txt-muted);
+      cursor: pointer;
+      display: grid; place-items: center;
+      transition: all .2s ease;
+      font-size: 14px;
+    }
+    .ap-close:hover {
+      color: var(--txt-main);
+      border-color: var(--border-strong);
+    }
+
+    .ap-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .ap-row label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--txt-soft);
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .ap-swatches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ap-swatch {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all .2s ease;
+      padding: 0;
+      position: relative;
+    }
+    .ap-swatch:hover { transform: scale(1.1); }
+    .ap-swatch.is-active {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .ap-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      outline: none;
+      cursor: pointer;
+    }
+    .ap-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+    }
+    .ap-slider::-moz-range-thumb {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+    }
+
+    .ap-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    .ap-reset {
+      width: 100%;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border-soft);
+      color: var(--txt-soft);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .2s ease;
+      margin-top: 8px;
+    }
+    .ap-reset:hover {
+      color: var(--txt-main);
+      border-color: var(--border-strong);
+      background: var(--bg-panel-hover);
+    }
+
+    /* ===================== RESPONSIVO ===================== */
+    @media (max-width: 1320px) {
+      .master-frame {
+        transform: translateX(calc(-50% + var(--frame-offset-x)))
+                   scale(calc(100vw / 1320));
+        transform-origin: top center;
+      }
+    }
+
+    /* ===================== ESCONDER A BARRA DO XAT.COM ===================== */
+    #navbarNavDropdown,
+    .navbar-collapse,
+    .navbar.navbar-expand-lg,
+    nav.navbar {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="xat-bar-cover" style="
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 64px;
+    background: var(--bg-deep);
+    z-index: 99999;
+    pointer-events: auto;
+    display: none;
+  "></div>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+
+  <canvas id="wave-canvas" aria-hidden="true"></canvas>
+
+  <div class="master-frame">
+
+    <header class="radio-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v18M6 7v10M18 7v10M3 10v4M21 10v4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">RadioKimera</span>
+          <span class="brand-freq">RADIO · 24/7</span>
+        </div>
+        <span class="live-badge"><span class="live-dot"></span>AO VIVO</span>
+      </div>
+
+      <nav class="header-actions">
+        <button id="btn-play" class="btn btn-primary" title="Tocar/Pausar">
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          <span id="play-label">Tocar</span>
+        </button>
+
+        <div class="volume-wrap">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="vol-icon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          <input id="volume" type="range" min="0" max="100" value="80">
+        </div>
+
+        <button id="btn-theme" class="btn btn-ghost" title="Tema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button id="btn-appearance" class="btn btn-ghost" title="Personalização">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <button id="btn-toggle-ui" class="btn btn-ghost" title="Ocultar UI">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+
+        <button id="btn-bg-video" aria-pressed="false" title="Alternar fundo">
+          <img src="https://raw.githubusercontent.com/eamxat/Images/58b02c3c849b18523cb211bbb267f21ed42475f1/Planeta.svg" alt="Fundo">
+        </button>
+      </nav>
+    </header>
+
+    <main class="main-area">
+
+      <aside id="left-panel" class="side-panel left-panel">
+        <div class="panel-header">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Programação
+          </h2>
+        </div>
+        <div class="schedule-list" id="schedule-list"></div>
+        <div class="panel-footer">
+          <span class="footer-note">Horário de Portugal</span>
+        </div>
+      </aside>
+
+      <section class="chat-slot" aria-label="Chat Xat reservado">
+        <div class="chat-placeholder"></div>
+      </section>
+
+      <aside id="right-panel" class="side-panel right-panel">
+        <div class="player-card">
+          <div class="player-cover">
+            <div class="cover-art">
+              <span class="cover-note">♪</span>
+              <span class="cover-ring"></span>
+            </div>
+          </div>
+          <div class="player-info">
+            <span class="now-playing">Tocando agora</span>
+            <h3 id="track-title">RadioKimera</h3>
+            <p id="track-artist">Rádio ao vivo 24/7</p>
+          </div>
+          <canvas id="mini-wave" class="mini-wave"></canvas>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="listener-count" title="Ouvintes ligados">
+              <div class="listener-top">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0v1H5v-1Zm15-8a3 3 0 1 0-2.2-5 5.7 5.7 0 0 1 .1 6.4c.6.1 1.3.3 1.9.6A4.4 4.4 0 0 1 22 18v1h-2v-1c0-1.5-.8-2.9-2-3.7a5.5 5.5 0 0 1 2-2.3Z"></path>
+                </svg>
+                <b id="listenerCount">—</b>
+              </div>
+              <span>ouvintes</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-uptime">24/7</span>
+            <span class="stat-label">No ar</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-bitrate">128k</span>
+            <span class="stat-label">Bitrate</span>
+          </div>
+        </div>
+
+        <div class="socials">
+          <a href="#" class="social-btn" title="Discord">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.7 8.8-.1 13.1.3 17.4a20 20 0 0 0 6 3l1.2-2a13 13 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4a13 13 0 0 1-2 1l1.2 2a20 20 0 0 0 6-3c.5-4.9-.8-9.2-3.4-13zM8 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.3-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.5 0-.7-.7-1.7-1-2.3-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.6 4.9 19 19 0 0 0 1.9.7 4.5 4.5 0 0 0 2.1.1 3.4 3.4 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          </a>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="radio-footer">
+      <span>Radiokimera · Xat Radio</span>
+      <span class="footer-sep">•</span>
+      <span id="clock">--:--:--</span>
+    </footer>
+  </div>
+
+  <audio id="radio-audio" preload="none" crossorigin="anonymous"></audio>
+
+  <!-- ============================================================
+       PAINEL DE PERSONALIZAÇÃO (SIMPLIFICADO)
+       ============================================================ -->
+  <div id="appearance-panel">
+    <div class="ap-title">
+      <span>Personalização</span>
+      <button class="ap-close" id="ap-close" title="Fechar">×</button>
+    </div>
+
+    <div class="ap-row">
+      <label>Cor de destaque</label>
+      <div class="ap-swatches" id="ap-swatches">
+        <button class="ap-swatch" data-accent="#ffb648" data-accent2="#ff6b9d" data-accent3="#7c5cff" style="background: linear-gradient(135deg, #ffb648, #ff6b9d);" title="Dourado"></button>
+        <button class="ap-swatch" data-accent="#4a9eff" data-accent2="#7c5cff" data-accent3="#4a9eff" style="background: linear-gradient(135deg, #4a9eff, #7c5cff);" title="Azul"></button>
+        <button class="ap-swatch" data-accent="#7c5cff" data-accent2="#ff6b9d" data-accent3="#7c5cff" style="background: linear-gradient(135deg, #7c5cff, #ff6b9d);" title="Roxo"></button>
+        <button class="ap-swatch" data-accent="#4ade80" data-accent2="#22d3ee" data-accent3="#4ade80" style="background: linear-gradient(135deg, #4ade80, #22d3ee);" title="Verde"></button>
+        <button class="ap-swatch" data-accent="#ff6b9d" data-accent2="#ffb648" data-accent3="#ff6b9d" style="background: linear-gradient(135deg, #ff6b9d, #ffb648);" title="Rosa"></button>
+        <button class="ap-swatch" data-accent="#ff8c42" data-accent2="#ff6b6b" data-accent3="#ff8c42" style="background: linear-gradient(135deg, #ff8c42, #ff6b6b);" title="Laranja"></button>
+      </div>
+    </div>
+
+    <div class="ap-row">
+      <label>Intensidade do Glass</label>
+      <input type="range" class="ap-slider" id="ap-glass" min="0" max="40" value="20" step="2">
+      <div class="ap-value" id="ap-glass-val">20px</div>
+    </div>
+
+    <div class="ap-row">
+      <label>Opacidade dos painéis</label>
+      <input type="range" class="ap-slider" id="ap-panel-opacity" min="50" max="100" value="100" step="5">
+      <div class="ap-value" id="ap-panel-opacity-val">100%</div>
+    </div>
+
+    <button class="ap-reset" id="ap-reset">Reset para padrão</button>
+  </div>
+
+  <script>
+    /* ============================================================
+       PROGRAMAÇÃO
+       ============================================================ */
+    const RADIO_TITLE = "DEVBOT";
+    const RADIO_SUBTITLE = "RÁDIO 24/7";
+    const DIAS_FULL = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"];
+    const HORARIOS = [
+      ["08:00", "10:00", "08-10h"],
+      ["10:00", "12:00", "10-12h"],
+      ["12:00", "14:00", "12-14h"],
+      ["14:00", "16:00", "14-16h"],
+      ["16:00", "18:00", "16-18h"],
+      ["18:00", "20:00", "18-20h"],
+      ["20:00", "22:00", "20-22h"],
+      ["22:00", "00:00", "22-00h"]
+    ];
+    const GRELHA = {
+      "08-10h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"],
+      "10-12h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"],
+      "12-14h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"],
+      "14-16h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"],
+      "16-18h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"],
+      "18-20h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"],
+      "20-22h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"],
+      "22-00h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"]
+    };
+    const LOCUTORES_SEM_HORARIO = [];
+
+    function updateClock() {
+      const d = new Date();
+      document.getElementById('clock').textContent =
+        d.toLocaleTimeString('pt-PT', {
+          hour12: false,
+          timeZone: 'Europe/Lisbon'
+        });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function getPortugalNow() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('pt-PT', {
+        timeZone: 'Europe/Lisbon',
+        hour: '2-digit',
+        minute: '2-digit',
+        weekday: 'long',
+        hour12: false
+      }).formatToParts(now);
+
+      let h = 0, m = 0, weekday = '';
+      parts.forEach(p => {
+        if (p.type === 'hour') h = parseInt(p.value, 10);
+        if (p.type === 'minute') m = parseInt(p.value, 10);
+        if (p.type === 'weekday') weekday = p.value;
+      });
+
+      const map = {
+        'segunda-feira': 0, 'terça-feira': 1, 'quarta-feira': 2,
+        'quinta-feira': 3, 'sexta-feira': 4, 'sábado': 5, 'domingo': 6
+      };
+      const dayIdx = map[weekday.toLowerCase()] ?? 0;
+
+      return { h, m, totalMinutes: h * 60 + m, dayIdx };
+    }
+
+    function toMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function renderSchedule() {
+      const list = document.getElementById('schedule-list');
+      const { totalMinutes: nowMin, dayIdx } = getPortugalNow();
+
+      let html = `<div class="schedule-day">${DIAS_FULL[dayIdx]}</div>`;
+
+      HORARIOS.forEach(([start, end, label]) => {
+        const startMin = toMinutes(start);
+        let endMin = toMinutes(end);
+        if (endMin === 0) endMin = 24 * 60;
+
+        const isCurrentHour = (nowMin >= startMin && nowMin < endMin);
+        const locutor = (GRELHA[label] && GRELHA[label][dayIdx]) || 'LIVRE';
+        const isLivre = locutor === 'LIVRE';
+
+        const classes = ['show-card'];
+        if (isLivre) classes.push('livre');
+        if (isCurrentHour && !isLivre) classes.push('is-live');
+
+        html += `
+          <div class="${classes.join(' ')}">
+            <div class="show-time">${label}</div>
+            <div class="show-name">${locutor}</div>
+          </div>
+        `;
+      });
+
+      if (LOCUTORES_SEM_HORARIO.length > 0) {
+        html += `<div class="schedule-locutores">`;
+        html += `<strong>Locutores sem horário</strong>`;
+        html += LOCUTORES_SEM_HORARIO.join(' · ');
+        html += `</div>`;
+      }
+
+      list.innerHTML = html;
+    }
+
+    /* ============================================================
+       PLAYER DE ÁUDIO
+       ============================================================ */
+    const RADIO_STREAM = "https://s1.inovacast.top:7016/stream"; // ⚠️ SUBSTITUIR
+
+    const audio = document.getElementById('radio-audio');
+    const btnPlay = document.getElementById('btn-play');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const playLabel = document.getElementById('play-label');
+    const volume = document.getElementById('volume');
+
+    audio.src = RADIO_STREAM;
+    audio.volume = volume.value / 100;
+
+    let isPlaying = false;
+
+    function setPlaying(state) {
+      isPlaying = state;
+      if (state) {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        playLabel.textContent = 'Pausar';
+      } else {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        playLabel.textContent = 'Tocar';
+      }
+    }
+
+    btnPlay.addEventListener('click', async () => {
+      if (!isPlaying) {
+        try {
+          await audio.play();
+          setPlaying(true);
+        } catch (err) {
+          console.error('Falha ao tocar:', err);
+          alert('Não foi possível conectar ao stream.\nVerifique a URL em RADIO_STREAM.');
+        }
+      } else {
+        audio.pause();
+        setPlaying(false);
+      }
+    });
+
+    volume.addEventListener('input', () => {
+      audio.volume = volume.value / 100;
+    });
+
+    audio.addEventListener('playing', () => setPlaying(true));
+    audio.addEventListener('pause',   () => setPlaying(false));
+    audio.addEventListener('error',   () => {
+      console.error('Erro no stream de áudio');
+      setPlaying(false);
+    });
+
+    /* ============================================================
+       VISUALIZADOR DE ONDAS
+       ============================================================ */
+    const waveCanvas = document.getElementById('wave-canvas');
+    const waveCtx = waveCanvas.getContext('2d');
+    const miniCanvas = document.getElementById('mini-wave');
+    const miniCtx = miniCanvas.getContext('2d');
+
+    function resizeCanvas(canvas, ctx) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return rect;
+    }
+
+    let waveSize = { w: 0, h: 0 };
+    let miniSize = { w: 0, h: 0 };
+
+    function resizeAll() {
+      waveSize = resizeCanvas(waveCanvas, waveCtx);
+      miniSize = resizeCanvas(miniCanvas, miniCtx);
+    }
+    window.addEventListener('resize', resizeAll);
+    resizeAll();
+
+    let t = 0;
+    function drawWave() {
+      t += 0.03;
+      const bgSolid = document.documentElement.getAttribute('data-bg-video') !== 'off';
+
+      waveCtx.clearRect(0, 0, waveSize.w, waveSize.h);
+      if (bgSolid) {
+        const centerY = waveSize.h / 2;
+        for (let layer = 0; layer < 3; layer++) {
+          const amp = 20 + layer * 14;
+          const freq = 0.008 - layer * 0.002;
+          const speed = t * (1 + layer * 0.4);
+          const alpha = 0.08 - layer * 0.02;
+
+          waveCtx.beginPath();
+          waveCtx.strokeStyle = layer === 0 ? `rgba(255,182,72,${alpha})`
+                              : layer === 1 ? `rgba(255,107,157,${alpha})`
+                              : `rgba(124,92,255,${alpha})`;
+          waveCtx.lineWidth = 2 + layer;
+
+          for (let x = 0; x <= waveSize.w; x += 6) {
+            const y = centerY
+                    + Math.sin(x * freq + speed) * amp
+                    + Math.sin(x * freq * 2.3 + speed * 1.7) * (amp * 0.4);
+            if (x === 0) waveCtx.moveTo(x, y);
+            else waveCtx.lineTo(x, y);
+          }
+          waveCtx.stroke();
+        }
+      }
+
+      miniCtx.clearRect(0, 0, miniSize.w, miniSize.h);
+      const mCenterY = miniSize.h / 2;
+      const bars = 32;
+      const barW = miniSize.w / bars;
+
+      for (let i = 0; i < bars; i++) {
+        const x = i * barW;
+        const h = isPlaying
+          ? (Math.abs(Math.sin(t * 2 + i * 0.5)) * (miniSize.h * 0.7) + 4)
+          : 4;
+        miniCtx.fillStyle = `hsl(${35 + i * 3}, 90%, 60%)`;
+        miniCtx.fillRect(x + 1, mCenterY - h / 2, barW - 2, h);
+      }
+
+      requestAnimationFrame(drawWave);
+    }
+    drawWave();
+
+    /* ============================================================
+       SISTEMA DE APARÊNCIA + PERSONALIZAÇÃO (SIMPLIFICADO)
+       ============================================================ */
+    const APPEARANCE_KEY = 'devbot-appearance';
+    const html = document.documentElement;
+
+    let appState = {
+      theme: 'dark',
+      bgVideo: false,
+      accent: null,
+      accent2: null,
+      accent3: null,
+      glass: 20,
+      panelOpacity: 1
+    };
+
+    function saveAppearance() {
+      try { localStorage.setItem(APPEARANCE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function applyAppearance() {
+      if (appState.theme === 'light') html.setAttribute('data-theme', 'light');
+      else html.removeAttribute('data-theme');
+
+      html.setAttribute('data-bg-video', appState.bgVideo ? 'on' : 'off');
+      const btn = document.getElementById('btn-bg-video');
+      if (btn) btn.setAttribute('aria-pressed', appState.bgVideo ? 'true' : 'false');
+
+      if (appState.accent) html.style.setProperty('--accent', appState.accent);
+      else html.style.removeProperty('--accent');
+      if (appState.accent2) html.style.setProperty('--accent-2', appState.accent2);
+      else html.style.removeProperty('--accent-2');
+      if (appState.accent3) html.style.setProperty('--accent-3', appState.accent3);
+      else html.style.removeProperty('--accent-3');
+
+      html.style.setProperty('--glass-blur', (appState.glass || 20) + 'px');
+      html.style.setProperty('--panel-opacity', appState.panelOpacity || 1);
+    }
+
+    (function restoreAppearance() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(APPEARANCE_KEY) || 'null');
+        if (saved) {
+          if (saved.theme === 'light' || saved.theme === 'dark') appState.theme = saved.theme;
+          if (typeof saved.bgVideo === 'boolean') appState.bgVideo = saved.bgVideo;
+          if (saved.accent) appState.accent = saved.accent;
+          if (saved.accent2) appState.accent2 = saved.accent2;
+          if (saved.accent3) appState.accent3 = saved.accent3;
+          if (typeof saved.glass === 'number') appState.glass = saved.glass;
+          if (typeof saved.panelOpacity === 'number') appState.panelOpacity = saved.panelOpacity;
+        }
+      } catch (e) {}
+      applyAppearance();
+      syncPanelUI();
+    })();
+
+    function syncPanelUI() {
+      const setVal = (id, val, suffix='') => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val + suffix;
+      };
+      setVal('ap-glass-val', appState.glass || 20, 'px');
+      setVal('ap-panel-opacity-val', Math.round((appState.panelOpacity || 1) * 100), '%');
+
+      const sliders = {
+        'ap-glass': appState.glass || 20,
+        'ap-panel-opacity': Math.round((appState.panelOpacity || 1) * 100)
+      };
+      Object.entries(sliders).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+
+      document.querySelectorAll('.ap-swatch').forEach(sw => {
+        const a = sw.getAttribute('data-accent');
+        sw.classList.toggle('is-active', appState.accent === a);
+      });
+    }
+
+    /* ============================================================
+       PAINEL DE PERSONALIZAÇÃO — EVENTOS
+       ============================================================ */
+    const apPanel = document.getElementById('appearance-panel');
+    const btnAppearance = document.getElementById('btn-appearance');
+
+    btnAppearance.addEventListener('click', () => {
+      apPanel.classList.toggle('is-open');
+    });
+
+    document.getElementById('ap-close').addEventListener('click', () => {
+      apPanel.classList.remove('is-open');
+    });
+
+    // Cores
+    document.querySelectorAll('.ap-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        appState.accent = sw.getAttribute('data-accent');
+        appState.accent2 = sw.getAttribute('data-accent2');
+        appState.accent3 = sw.getAttribute('data-accent3');
+        applyAppearance();
+        saveAppearance();
+        syncPanelUI();
+      });
+    });
+
+    // Glass
+    document.getElementById('ap-glass').addEventListener('input', (e) => {
+      appState.glass = parseInt(e.target.value, 10);
+      applyAppearance();
+      saveAppearance();
+      document.getElementById('ap-glass-val').textContent = appState.glass + 'px';
+    });
+
+    // Opacidade dos painéis
+    document.getElementById('ap-panel-opacity').addEventListener('input', (e) => {
+      appState.panelOpacity = parseInt(e.target.value, 10) / 100;
+      applyAppearance();
+      saveAppearance();
+      document.getElementById('ap-panel-opacity-val').textContent = e.target.value + '%';
+    });
+
+    // Reset
+    document.getElementById('ap-reset').addEventListener('click', () => {
+      appState = {
+        theme: appState.theme,
+        bgVideo: appState.bgVideo,
+        accent: null,
+        accent2: null,
+        accent3: null,
+        glass: 20,
+        panelOpacity: 1
+      };
+      applyAppearance();
+      saveAppearance();
+      syncPanelUI();
+    });
+
+    /* ============================================================
+       TEMA + FUNDO (botões do header)
+       ============================================================ */
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      appState.theme = appState.theme === 'light' ? 'dark' : 'light';
+      applyAppearance();
+      saveAppearance();
+    });
+
+    document.getElementById('btn-bg-video').addEventListener('click', () => {
+      appState.bgVideo = !appState.bgVideo;
+      applyAppearance();
+      saveAppearance();
+    });
+
+    document.getElementById('btn-toggle-ui').addEventListener('click', () => {
+      document.body.classList.toggle('ui-hidden');
+    });
+
+    /* ============================================================
+       MÚSICA ATUAL + OUVINTES + BITRATE
+       ============================================================ */
+    function loadNowPlaying() {
+      const oldScript = document.getElementById('nowplaying-script');
+      if (oldScript) oldScript.remove();
+
+      window.radioTitleCallback = function(data) {
+        try {
+          const title = data.songtitle || 'DevBot';
+          document.getElementById('track-title').textContent = title;
+
+          const artist = data.servertitle || 'DevBot';
+          document.getElementById('track-artist').textContent = artist;
+
+          const listeners = data.currentlisteners || 0;
+          const elCount = document.getElementById('listenerCount');
+          if (elCount) elCount.textContent = listeners;
+
+          const bitrate = data.bitrate ? data.bitrate + 'k' : '128k';
+          const elBitrate = document.getElementById('stat-bitrate');
+          if (elBitrate) elBitrate.textContent = bitrate;
+
+        } catch (e) {
+          console.warn('Erro ao processar dados:', e);
+        }
+      };
+
+      const script = document.createElement('script');
+      script.id = 'nowplaying-script';
+      script.src = 'https://s1.inovacast.top:7016/stats?sid=1&json=1&callback=radioTitleCallback';
+      document.body.appendChild(script);
+    }
+    loadNowPlaying();
+    setInterval(loadNowPlaying, 15000);
+
+    /* ============================================================
+       OVERLAY CONDICIONAL
+       ============================================================ */
+    (function showBarCoverIfIframe() {
+      if (window.self !== window.top) {
+        const cover = document.getElementById('xat-bar-cover');
+        if (cover) cover.style.display = 'block';
+      }
+    })();
+
+    /* ============================================================
+       INICIALIZAÇÃO
+       ============================================================ */
+    renderSchedule();
+    setInterval(renderSchedule, 60000);
+  </script>
 </body>
 </html>
